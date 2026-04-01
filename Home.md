@@ -95,6 +95,12 @@ graph TB
     Explorer --> Neo4j
     Dashboard --> Neo4j
 ```
+| Service | Port(s) | Purpose |
+| :--- | :--- | :--- |
+| **Streamlit** | `8510` | Web UI |
+| **FastAPI** | `8000` | REST API + SSE streaming |
+| **Neo4j** | `7474` (HTTP), `7687` (Bolt) | Graph database |
+| **Ollama** | `11430` | LLM inference |
 
 Data Flow: Question → Answer
 
