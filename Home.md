@@ -94,3 +94,30 @@ graph TB
     Loader --> API
     Explorer --> Neo4j
     Dashboard --> Neo4j
+```
+
+Data Flow: Question → Answer
+
+1. User submits question via Streamlit  
+         ↓
+2. FastAPI receives request, saves to session memory  
+         ↓
+3. Agent invokes graph_rag_tool  
+         ↓
+4. Ensemble Retriever searches 4 vector indexes (Question, Answer, User, Tag)  
+         ↓
+5. Custom Cypher query traverses graph to fetch rich context  
+         ↓
+6. BGE reranker filters to top 10 most relevant documents  
+         ↓
+7. Context + history formatted into prompt  
+         ↓
+8. Topic analysis middleware checks continuity  
+         ↓
+9. qwen3.5:4b generates response with reasoning  
+         ↓
+10. Mermaid middleware validates/fixes diagrams  
+         ↓
+11. Streamed response sent via SSE, thoughts separated  
+         ↓
+12. Response saved to Neo4j session memory  
